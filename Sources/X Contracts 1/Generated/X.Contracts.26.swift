@@ -16,7 +16,6 @@ public import JSON
 import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Calls {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -53,7 +52,14 @@ extension XContracts1.Calls.Scheduled.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/calls/scheduled"
-        HTTP.Query.form(XContracts1.Calls.Scheduled.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Calls.Scheduled.Request.GetQuery.self
+        ).atLeast(
+            1,
+            "scheduled_call.fields"
+        ) { $0.scheduledCallFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "user.fields") {
+            $0.userFields?.elements.count
+        }
     }
 
     public static var reply:
@@ -87,7 +93,14 @@ extension XContracts1.Calls.Scheduled.GetId: HTTP.Operation {
         .get
         "2/calls/scheduled"
         \.id
-        HTTP.Query.form(XContracts1.Calls.Scheduled.Request.GetIdQuery.self)
+        HTTP.Query.form(
+            XContracts1.Calls.Scheduled.Request.GetIdQuery.self
+        ).atLeast(
+            1,
+            "scheduled_call.fields"
+        ) { $0.scheduledCallFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "user.fields") {
+            $0.userFields?.elements.count
+        }
     }
 
     public static var reply:

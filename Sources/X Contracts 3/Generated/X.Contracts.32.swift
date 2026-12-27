@@ -49,7 +49,17 @@ extension XContracts3.Tweets.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/tweets"
-        HTTP.Query.form(XContracts3.Tweets.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts3.Tweets.Request.GetQuery.self
+        ).atLeast(1, "ids") { $0.ids.elements.count }.atLeast(
+            1,
+            "post.fields"
+        ) { $0.postFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "place.fields") {
+            $0.placeFields?.elements.count
+        }
     }
 
     public static var reply:
@@ -79,9 +89,17 @@ extension XContracts3.Tweets.GetId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("2/tweets/analytics")
         "2/tweets"
         \.id
-        HTTP.Query.form(XContracts3.Tweets.Request.GetIdQuery.self)
+        HTTP.Query.form(
+            XContracts3.Tweets.Request.GetIdQuery.self
+        ).atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "place.fields") {
+            $0.placeFields?.elements.count
+        }
     }
 
     public static var reply:

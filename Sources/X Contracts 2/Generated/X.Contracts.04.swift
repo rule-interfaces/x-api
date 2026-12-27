@@ -12,7 +12,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Compliance.Jobs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -36,7 +35,7 @@ extension XContracts2.Compliance.Jobs.Upload.Replace: HTTP.Operation {
         "2/compliance/jobs"
         \.id
         "upload"
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Upload.Request.ReplaceQuery.self)
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Upload.Request.ReplaceQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
         HTTP.Body.Coded(HTTP.Body.Octets())
     }
 

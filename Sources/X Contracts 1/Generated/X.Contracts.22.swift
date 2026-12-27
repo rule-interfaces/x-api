@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -42,7 +41,7 @@ extension XContracts1.Broadcasts.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/broadcasts"
-        HTTP.Query.form(XContracts1.Broadcasts.Request.GetQuery.self)
+        HTTP.Query.form(XContracts1.Broadcasts.Request.GetQuery.self).atLeast(1, "ids") { $0.ids?.elements.count }.atLeast(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
     }
 
     public static var reply:
@@ -71,9 +70,10 @@ extension XContracts1.Broadcasts.GetId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("2/broadcasts/categories", "2/broadcasts/scheduled")
         "2/broadcasts"
         \.id
-        HTTP.Query.form(XContracts1.Broadcasts.Request.GetIdQuery.self)
+        HTTP.Query.form(XContracts1.Broadcasts.Request.GetIdQuery.self).atLeast(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
     }
 
     public static var reply:

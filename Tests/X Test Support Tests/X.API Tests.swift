@@ -25,6 +25,16 @@
         }
 
         @Test
+        func `a query with an empty list of fields is refused before it is sent`() async {
+            let wire = Wire()
+
+            await #expect(throws: X.Failure.unreadable) {
+                _ = try await X.API(over: wire.client).users.me.followers.get(.init(userFields: []))
+            }
+            #expect(wire.request == nil)
+        }
+
+        @Test
         func `an upload begins with its type, size and category as JSON`() async throws {
             let wire = Wire(#"{"data":{"id":"77","media_key":"7_77"}}"#)
             let media = try await X.API(over: wire.client).media.upload.initialize

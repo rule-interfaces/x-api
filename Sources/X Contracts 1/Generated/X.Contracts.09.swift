@@ -81,7 +81,7 @@ extension XContracts1.Activity.Subscriptions.DeleteQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .delete
         "2/activity/subscriptions"
-        HTTP.Query.form(XContracts1.Activity.Subscriptions.Request.DeleteQuery.self)
+        HTTP.Query.form(XContracts1.Activity.Subscriptions.Request.DeleteQuery.self).atLeast(1, "ids") { $0.ids.elements.count }
     }
 
     public static var reply:

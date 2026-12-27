@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -29,9 +28,10 @@ extension XContracts2.News.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("2/news/search")
         "2/news"
         \.id
-        HTTP.Query.form(XContracts2.News.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.News.Request.GetQuery.self).atLeast(1, "news.fields") { $0.newsFields?.elements.count }
     }
 
     public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, XContracts2.News.Reply.GetHeaders>, HTTP.Reply.JSON<X.GetNewsResponse.Codec>>, X.Failure.Refusal>

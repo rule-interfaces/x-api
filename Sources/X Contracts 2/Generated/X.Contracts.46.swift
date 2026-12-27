@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 public import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

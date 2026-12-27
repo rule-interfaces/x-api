@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts3 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -56,7 +55,11 @@ extension XContracts3.Users.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/users"
-        HTTP.Query.form(XContracts3.Users.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts3.Users.Request.GetQuery.self
+        ).atLeast(1, "ids") { $0.ids.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply:
@@ -70,9 +73,14 @@ extension XContracts3.Users.GetId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("2/users/by", "2/users/me", "2/users/personalized_trends", "2/users/public_keys", "2/users/reposts_of_me", "2/users/search")
         "2/users"
         \.id
-        HTTP.Query.form(XContracts3.Users.Request.GetIdQuery.self)
+        HTTP.Query.form(
+            XContracts3.Users.Request.GetIdQuery.self
+        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply:

@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Chat.Conversations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -36,7 +35,7 @@ extension XContracts1.Chat.Conversations.Invites.Get: HTTP.Operation {
         \.id
         "invites"
         \.token
-        HTTP.Query.form(XContracts1.Chat.Conversations.Invites.Request.GetQuery.self)
+        HTTP.Query.form(XContracts1.Chat.Conversations.Invites.Request.GetQuery.self).atLeast(1, "chat_group_invite.fields") { $0.chatGroupInviteFields?.elements.count }
     }
 
     public static var reply:

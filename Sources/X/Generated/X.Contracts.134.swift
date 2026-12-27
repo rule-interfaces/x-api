@@ -3,7 +3,6 @@ public import HTTP_Router_Reply
 public import JSON
 public import X_Contracts_2
 public import X_Types
-public import X_Types_1
 
 extension X.Path {
     public struct OpenapiJson: Sendable {

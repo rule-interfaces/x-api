@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Compliance {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -46,7 +45,7 @@ extension XContracts2.Compliance.Jobs.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/compliance/jobs"
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.GetQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
     }
 
     public static var reply:
@@ -64,7 +63,7 @@ extension XContracts2.Compliance.Jobs.Create: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "2/compliance/jobs"
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.CreateQuery.self)
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.CreateQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
         HTTP.Body.json(XContracts2.Compliance.Jobs.Request.Create.self)
     }
 
@@ -84,7 +83,7 @@ extension XContracts2.Compliance.Jobs.GetId: HTTP.Operation {
         .get
         "2/compliance/jobs"
         \.id
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.GetIdQuery.self)
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.GetIdQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
     }
 
     public static var reply:
@@ -103,7 +102,7 @@ extension XContracts2.Compliance.Jobs.Delete: HTTP.Operation {
         .delete
         "2/compliance/jobs"
         \.id
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.DeleteQuery.self)
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Request.DeleteQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
     }
 
     public static var reply:

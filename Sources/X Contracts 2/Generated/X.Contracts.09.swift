@@ -10,7 +10,6 @@ public import HTTP_Router_Reply
 public import IETF_RFC_9110
 public import Interface
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.DmConversations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

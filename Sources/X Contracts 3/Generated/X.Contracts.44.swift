@@ -40,7 +40,7 @@ extension XContracts3.Users.PublicKeys.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/users/public_keys"
-        HTTP.Query.form(XContracts3.Users.PublicKeys.Request.GetQuery.self)
+        HTTP.Query.form(XContracts3.Users.PublicKeys.Request.GetQuery.self).atLeast(1, "ids") { $0.ids.elements.count }.atLeast(1, "public_key.fields") { $0.publicKeyFields?.elements.count }
     }
 
     public static var reply:
@@ -60,7 +60,7 @@ extension XContracts3.Users.PublicKeys.GetId: HTTP.Operation {
         "2/users"
         \.id
         "public_keys"
-        HTTP.Query.form(XContracts3.Users.PublicKeys.Request.GetIdQuery.self)
+        HTTP.Query.form(XContracts3.Users.PublicKeys.Request.GetIdQuery.self).atLeast(1, "public_key.fields") { $0.publicKeyFields?.elements.count }
     }
 
     public static var reply:

@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Notes {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

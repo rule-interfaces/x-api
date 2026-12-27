@@ -39,7 +39,9 @@ extension XContracts1.Chat.Conversations.Keys.Get: HTTP.Operation {
         "2/chat/conversations"
         \.id
         "keys"
-        HTTP.Query.form(XContracts1.Chat.Conversations.Keys.Request.GetQuery.self)
+        HTTP.Query.form(XContracts1.Chat.Conversations.Keys.Request.GetQuery.self).atLeast(1, "key_versions") { $0.keyVersions?.elements.count }.atLeast(1, "chat_conversation_key.fields") {
+            $0.chatConversationKeyFields?.elements.count
+        }
     }
 
     public static var reply:

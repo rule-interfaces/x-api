@@ -15,7 +15,6 @@ public import Interface
 import JSON
 import JSON_IETF_RFC_3339
 public import X_Types
-public import X_Types_1
 
 extension XContracts3.Tweets.Firehose {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -36,7 +35,17 @@ extension XContracts3.Tweets.Firehose.Stream.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/tweets/firehose/stream"
-        HTTP.Query.form(XContracts3.Tweets.Firehose.Stream.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts3.Tweets.Firehose.Stream.Request.GetQuery.self
+        ).atLeast(
+            1,
+            "tweet.fields"
+        ) { $0.tweetFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "place.fields") {
+            $0.placeFields?.elements.count
+        }
     }
 
     public static var reply:

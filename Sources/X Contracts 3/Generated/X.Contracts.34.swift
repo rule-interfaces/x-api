@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts3.Usage {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -29,7 +28,7 @@ extension XContracts3.Usage.Tweets.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/usage/tweets"
-        HTTP.Query.form(XContracts3.Usage.Tweets.Request.GetQuery.self)
+        HTTP.Query.form(XContracts3.Usage.Tweets.Request.GetQuery.self).atLeast(1, "usage.fields") { $0.usageFields?.elements.count }
     }
 
     public static var reply:

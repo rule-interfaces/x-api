@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts3.Users {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,11 @@ extension XContracts3.Users.Muting.Get: HTTP.Operation {
         "2/users"
         \.id
         "muting"
-        HTTP.Query.form(XContracts3.Users.Muting.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts3.Users.Muting.Request.GetQuery.self
+        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply:

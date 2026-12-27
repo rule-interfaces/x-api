@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts3.Users {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,14 @@ extension XContracts3.Users.LikedTweets.Get: HTTP.Operation {
         "2/users"
         \.id
         "liked_tweets"
-        HTTP.Query.form(XContracts3.Users.LikedTweets.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts3.Users.LikedTweets.Request.GetQuery.self
+        ).atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "place.fields") {
+            $0.placeFields?.elements.count
+        }
     }
 
     public static var reply:

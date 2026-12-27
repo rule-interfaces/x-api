@@ -1,4 +1,4 @@
-public import X_Types_1
+public import X_Types
 
 extension X.Path.Media {
     public struct Amplify: Sendable {

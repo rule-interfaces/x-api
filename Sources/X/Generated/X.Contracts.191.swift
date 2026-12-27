@@ -1,4 +1,4 @@
-public import X_Types_1
+public import X_Types
 
 extension X.Path.Users.By {
     public struct Username: Sendable {

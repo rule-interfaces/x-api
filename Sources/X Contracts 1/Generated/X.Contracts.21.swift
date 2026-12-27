@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Broadcasts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -32,6 +31,7 @@ extension XContracts1.Broadcasts.State.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
+        HTTP.Segments.Except("2/broadcasts/scheduled/{}")
         "2/broadcasts"
         \.id
         "state"

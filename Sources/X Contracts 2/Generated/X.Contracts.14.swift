@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,20 @@ extension XContracts2.DmEvents.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/dm_events"
-        HTTP.Query.form(XContracts2.DmEvents.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts2.DmEvents.Request.GetQuery.self
+        ).atLeast(1, "event_types") { $0.eventTypes?.elements.count }.atLeast(
+            1,
+            "dm_event.fields"
+        ) { $0.dmEventFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(
+            1,
+            "user.fields"
+        ) { $0.userFields?.elements.count }.atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) {
+            $0.mediaFields?.elements.count
+        }
     }
 
     public static var reply:
@@ -53,7 +65,20 @@ extension XContracts2.DmEvents.GetEventId: HTTP.Operation {
         .get
         "2/dm_events"
         \.eventId
-        HTTP.Query.form(XContracts2.DmEvents.Request.GetEventIdQuery.self)
+        HTTP.Query.form(
+            XContracts2.DmEvents.Request.GetEventIdQuery.self
+        ).atLeast(
+            1,
+            "dm_event.fields"
+        ) { $0.dmEventFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(
+            1,
+            "user.fields"
+        ) { $0.userFields?.elements.count }.atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(
+            1,
+            "media.fields"
+        ) {
+            $0.mediaFields?.elements.count
+        }
     }
 
     public static var reply:

@@ -15,7 +15,6 @@ public import Interface
 import JSON
 import JSON_IETF_RFC_3339
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -33,7 +32,9 @@ extension XContracts2.Media.Analytics.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/media/analytics"
-        HTTP.Query.form(XContracts2.Media.Analytics.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Media.Analytics.Request.GetQuery.self).atLeast(1, "media_keys") { $0.mediaKeys.elements.count }.atLeast(1, "media_analytics.fields") {
+            $0.mediaAnalyticsFields?.elements.count
+        }
     }
 
     public static var reply:

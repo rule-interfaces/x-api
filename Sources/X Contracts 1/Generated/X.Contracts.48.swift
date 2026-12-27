@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Chat.Conversations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,7 @@ extension XContracts1.Chat.Conversations.PinnedMessages.Get: HTTP.Operation {
         "2/chat/conversations"
         \.id
         "pinned_messages"
-        HTTP.Query.form(XContracts1.Chat.Conversations.PinnedMessages.Request.GetQuery.self)
+        HTTP.Query.form(XContracts1.Chat.Conversations.PinnedMessages.Request.GetQuery.self).atLeast(1, "chat_pinned_message.fields") { $0.chatPinnedMessageFields?.elements.count }
     }
 
     public static var reply:

@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts4 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,7 @@ extension XContracts4.Webhooks.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/webhooks"
-        HTTP.Query.form(XContracts4.Webhooks.Request.GetQuery.self)
+        HTTP.Query.form(XContracts4.Webhooks.Request.GetQuery.self).atLeast(1, "webhook_config.fields") { $0.webhookConfigFields?.elements.count }
     }
 
     public static var reply:

@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -35,7 +34,7 @@ extension XContracts2.Connections.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/connections"
-        HTTP.Query.form(XContracts2.Connections.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Connections.Request.GetQuery.self).atLeast(1, "connection.fields") { $0.connectionFields?.elements.count }
     }
 
     public static var reply:
@@ -67,6 +66,7 @@ extension XContracts2.Connections.DeleteEndpointId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
+        HTTP.Segments.Except("2/connections/all")
         "2/connections"
         \.endpointId
     }

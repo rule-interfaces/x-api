@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Chat.Conversations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -49,7 +48,11 @@ extension XContracts1.Chat.Conversations.AdminRequests.Get: HTTP.Operation {
         "2/chat/conversations"
         \.id
         "admin_requests"
-        HTTP.Query.form(XContracts1.Chat.Conversations.AdminRequests.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Chat.Conversations.AdminRequests.Request.GetQuery.self
+        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply:

@@ -15,7 +15,6 @@ public import Interface
 import JSON
 import JSON_IETF_RFC_3339
 public import X_Types
-public import X_Types_1
 
 extension XContracts3.Tweets.Compliance {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

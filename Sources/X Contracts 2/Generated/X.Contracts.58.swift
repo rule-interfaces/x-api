@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Trends.By {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -33,7 +32,7 @@ extension XContracts2.Trends.By.Woeid.Get: HTTP.Operation {
         .get
         "2/trends/by/woeid"
         \.woeid
-        HTTP.Query.form(XContracts2.Trends.By.Woeid.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Trends.By.Woeid.Request.GetQuery.self).atLeast(1, "trend.fields") { $0.trendFields?.elements.count }
     }
 
     public static var reply:

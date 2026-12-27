@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1.Broadcasts.Chat {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -36,7 +35,11 @@ extension XContracts1.Broadcasts.Chat.Moderators.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/broadcasts/chat/moderators"
-        HTTP.Query.form(XContracts1.Broadcasts.Chat.Moderators.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Broadcasts.Chat.Moderators.Request.GetQuery.self
+        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply:

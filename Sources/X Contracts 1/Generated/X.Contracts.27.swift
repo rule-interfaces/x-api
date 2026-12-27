@@ -49,9 +49,14 @@ extension XContracts1.Calls.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("2/calls/scheduled")
         "2/calls"
         \.id
-        HTTP.Query.form(XContracts1.Calls.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Calls.Request.GetQuery.self
+        ).atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+            $0.userFields?.elements.count
+        }
     }
 
     public static var reply:

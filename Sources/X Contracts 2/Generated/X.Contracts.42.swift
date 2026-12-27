@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Notes.Search {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -31,7 +30,7 @@ extension XContracts2.Notes.Search.NotesWritten.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/notes/search/notes_written"
-        HTTP.Query.form(XContracts2.Notes.Search.NotesWritten.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Notes.Search.NotesWritten.Request.GetQuery.self).atLeast(1, "note.fields") { $0.noteFields?.elements.count }
     }
 
     public static var reply:

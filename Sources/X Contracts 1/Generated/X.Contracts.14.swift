@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import X_Types
-public import X_Types_1
 
 extension XContracts1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -34,7 +33,11 @@ extension XContracts1.Bots.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/bots"
-        HTTP.Query.form(XContracts1.Bots.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Bots.Request.GetQuery.self
+        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+            $0.postFields?.elements.count
+        }
     }
 
     public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, XContracts1.Bots.Reply.GetHeaders>, HTTP.Reply.JSON<X.GetBotsResponse.Codec>>, X.Failure.Refusal>

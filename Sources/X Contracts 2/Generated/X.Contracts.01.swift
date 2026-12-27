@@ -11,7 +11,6 @@ public import IETF_RFC_9110
 public import Interface
 import JSON
 public import X_Types
-public import X_Types_1
 
 extension XContracts2.Communities {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -31,7 +30,7 @@ extension XContracts2.Communities.Search.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/communities/search"
-        HTTP.Query.form(XContracts2.Communities.Search.Request.GetQuery.self)
+        HTTP.Query.form(XContracts2.Communities.Search.Request.GetQuery.self).atLeast(1, "community.fields") { $0.communityFields?.elements.count }
     }
 
     public static var reply:

@@ -85,7 +85,14 @@ extension XContracts1.Chat.Conversations.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/chat/conversations"
-        HTTP.Query.form(XContracts1.Chat.Conversations.Request.GetQuery.self)
+        HTTP.Query.form(
+            XContracts1.Chat.Conversations.Request.GetQuery.self
+        ).atLeast(1, "participant_ids") { $0.participantIds?.elements.count }.atLeast(
+            1,
+            "chat_conversation.fields"
+        ) { $0.chatConversationFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+            $0.userFields?.elements.count
+        }
     }
 
     public static var reply:
@@ -104,7 +111,11 @@ extension XContracts1.Chat.Conversations.GetId: HTTP.Operation {
         .get
         "2/chat/conversations"
         \.id
-        HTTP.Query.form(XContracts1.Chat.Conversations.Request.GetIdQuery.self)
+        HTTP.Query.form(
+            XContracts1.Chat.Conversations.Request.GetIdQuery.self
+        ).atLeast(1, "chat_conversation.fields") { $0.chatConversationFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+            $0.userFields?.elements.count
+        }
     }
 
     public static var reply:
