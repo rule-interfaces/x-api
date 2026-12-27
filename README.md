@@ -6,10 +6,10 @@ Class: composition.
 
 ## Install
 
-- `.package(url: "https://github.com/rule-interfaces/x", branch: "main")`
-- `.product(name: "X", package: "x")`
-- `.product(name: "X HTTP Client", package: "x")`, which needs `traits: ["HTTPClient"]` on the `.package` line
-- `.product(name: "X Test Support", package: "x")`
+- `.package(url: "https://github.com/rule-interfaces/x-api", branch: "main")`
+- `.product(name: "X", package: "x-api")`
+- `.product(name: "X HTTP Client", package: "x-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "X Test Support", package: "x-api")`
 
 ## Products
 
