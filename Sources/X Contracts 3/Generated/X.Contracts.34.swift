@@ -28,7 +28,7 @@ extension XContracts3.Usage.Tweets.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/usage/tweets"
-        HTTP.Query.form(XContracts3.Usage.Tweets.Request.GetQuery.self).atLeast(1, "usage.fields") { $0.usageFields?.elements.count }
+        HTTP.Query.form(XContracts3.Usage.Tweets.Request.GetQuery.self).minimum(1, "usage.fields") { $0.usageFields?.elements.count }
     }
 
     public static var reply:

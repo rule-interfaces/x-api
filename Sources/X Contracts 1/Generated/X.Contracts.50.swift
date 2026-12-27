@@ -87,10 +87,10 @@ extension XContracts1.Chat.Conversations.GetQuery: HTTP.Operation {
         "2/chat/conversations"
         HTTP.Query.form(
             XContracts1.Chat.Conversations.Request.GetQuery.self
-        ).atLeast(1, "participant_ids") { $0.participantIds?.elements.count }.atLeast(
+        ).minimum(1, "participant_ids") { $0.participantIds?.elements.count }.minimum(
             1,
             "chat_conversation.fields"
-        ) { $0.chatConversationFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+        ) { $0.chatConversationFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }
@@ -113,7 +113,7 @@ extension XContracts1.Chat.Conversations.GetId: HTTP.Operation {
         \.id
         HTTP.Query.form(
             XContracts1.Chat.Conversations.Request.GetIdQuery.self
-        ).atLeast(1, "chat_conversation.fields") { $0.chatConversationFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+        ).minimum(1, "chat_conversation.fields") { $0.chatConversationFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }

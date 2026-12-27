@@ -33,7 +33,7 @@ extension XContracts4.Webhooks.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/webhooks"
-        HTTP.Query.form(XContracts4.Webhooks.Request.GetQuery.self).atLeast(1, "webhook_config.fields") { $0.webhookConfigFields?.elements.count }
+        HTTP.Query.form(XContracts4.Webhooks.Request.GetQuery.self).minimum(1, "webhook_config.fields") { $0.webhookConfigFields?.elements.count }
     }
 
     public static var reply:

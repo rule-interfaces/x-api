@@ -35,13 +35,13 @@ extension XContracts2.DmConversations.DmEvents.Get: HTTP.Operation {
         "dm_events"
         HTTP.Query.form(
             XContracts2.DmConversations.DmEvents.Request.GetQuery.self
-        ).atLeast(1, "event_types") { $0.eventTypes?.elements.count }.atLeast(
+        ).minimum(1, "event_types") { $0.eventTypes?.elements.count }.minimum(
             1,
             "dm_event.fields"
-        ) { $0.dmEventFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(
+        ) { $0.dmEventFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(
             1,
             "user.fields"
-        ) { $0.userFields?.elements.count }.atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(
+        ) { $0.userFields?.elements.count }.minimum(1, "post.fields") { $0.postFields?.elements.count }.minimum(
             1,
             "media.fields"
         ) {

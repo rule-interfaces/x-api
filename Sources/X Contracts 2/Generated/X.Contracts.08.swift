@@ -34,7 +34,7 @@ extension XContracts2.Connections.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/connections"
-        HTTP.Query.form(XContracts2.Connections.Request.GetQuery.self).atLeast(1, "connection.fields") { $0.connectionFields?.elements.count }
+        HTTP.Query.form(XContracts2.Connections.Request.GetQuery.self).minimum(1, "connection.fields") { $0.connectionFields?.elements.count }
     }
 
     public static var reply:

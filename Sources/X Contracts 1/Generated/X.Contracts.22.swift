@@ -41,7 +41,7 @@ extension XContracts1.Broadcasts.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/broadcasts"
-        HTTP.Query.form(XContracts1.Broadcasts.Request.GetQuery.self).atLeast(1, "ids") { $0.ids?.elements.count }.atLeast(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
+        HTTP.Query.form(XContracts1.Broadcasts.Request.GetQuery.self).minimum(1, "ids") { $0.ids?.elements.count }.minimum(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
     }
 
     public static var reply:
@@ -73,7 +73,7 @@ extension XContracts1.Broadcasts.GetId: HTTP.Operation {
         HTTP.Segments.Except("2/broadcasts/categories", "2/broadcasts/scheduled")
         "2/broadcasts"
         \.id
-        HTTP.Query.form(XContracts1.Broadcasts.Request.GetIdQuery.self).atLeast(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
+        HTTP.Query.form(XContracts1.Broadcasts.Request.GetIdQuery.self).minimum(1, "broadcast.fields") { $0.broadcastFields?.elements.count }
     }
 
     public static var reply:

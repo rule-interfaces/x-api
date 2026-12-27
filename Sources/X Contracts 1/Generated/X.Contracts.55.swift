@@ -32,7 +32,7 @@ extension XContracts1.Chat.Settings.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/chat/settings"
-        HTTP.Query.form(XContracts1.Chat.Settings.Request.GetQuery.self).atLeast(1, "chat_settings.fields") { $0.chatSettingsFields?.elements.count }
+        HTTP.Query.form(XContracts1.Chat.Settings.Request.GetQuery.self).minimum(1, "chat_settings.fields") { $0.chatSettingsFields?.elements.count }
     }
 
     public static var reply:

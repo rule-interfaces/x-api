@@ -54,10 +54,10 @@ extension XContracts1.Calls.Scheduled.GetQuery: HTTP.Operation {
         "2/calls/scheduled"
         HTTP.Query.form(
             XContracts1.Calls.Scheduled.Request.GetQuery.self
-        ).atLeast(
+        ).minimum(
             1,
             "scheduled_call.fields"
-        ) { $0.scheduledCallFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "user.fields") {
+        ) { $0.scheduledCallFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "call.fields") { $0.callFields?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }
@@ -95,10 +95,10 @@ extension XContracts1.Calls.Scheduled.GetId: HTTP.Operation {
         \.id
         HTTP.Query.form(
             XContracts1.Calls.Scheduled.Request.GetIdQuery.self
-        ).atLeast(
+        ).minimum(
             1,
             "scheduled_call.fields"
-        ) { $0.scheduledCallFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "user.fields") {
+        ) { $0.scheduledCallFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "call.fields") { $0.callFields?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }

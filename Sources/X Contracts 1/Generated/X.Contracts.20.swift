@@ -45,7 +45,7 @@ extension XContracts1.Broadcasts.Cohosts.Get: HTTP.Operation {
         "2/broadcasts"
         \.id
         "cohosts"
-        HTTP.Query.form(XContracts1.Broadcasts.Cohosts.Request.GetQuery.self).atLeast(1, "broadcast_cohost.fields") { $0.broadcastCohostFields?.elements.count }
+        HTTP.Query.form(XContracts1.Broadcasts.Cohosts.Request.GetQuery.self).minimum(1, "broadcast_cohost.fields") { $0.broadcastCohostFields?.elements.count }
     }
 
     public static var reply:

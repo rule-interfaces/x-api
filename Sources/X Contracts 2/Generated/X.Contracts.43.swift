@@ -32,10 +32,10 @@ extension XContracts2.Notes.Search.PostsEligibleForNotes.Get: HTTP.Operation {
         "2/notes/search/posts_eligible_for_notes"
         HTTP.Query.form(
             XContracts2.Notes.Search.PostsEligibleForNotes.Request.GetQuery.self
-        ).atLeast(1, "post.fields") { $0.postFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(
+        ).minimum(1, "post.fields") { $0.postFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(
             1,
             "media.fields"
-        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "place.fields") {
+        ) { $0.mediaFields?.elements.count }.minimum(1, "poll.fields") { $0.pollFields?.elements.count }.minimum(1, "place.fields") {
             $0.placeFields?.elements.count
         }
     }

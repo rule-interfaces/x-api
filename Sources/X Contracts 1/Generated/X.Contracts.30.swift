@@ -50,7 +50,7 @@ extension XContracts1.Chat.Conversations.AdminRequests.Get: HTTP.Operation {
         "admin_requests"
         HTTP.Query.form(
             XContracts1.Chat.Conversations.AdminRequests.Request.GetQuery.self
-        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+        ).minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "post.fields") {
             $0.postFields?.elements.count
         }
     }

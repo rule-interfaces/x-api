@@ -31,7 +31,7 @@ extension XContracts2.News.Get: HTTP.Operation {
         HTTP.Segments.Except("2/news/search")
         "2/news"
         \.id
-        HTTP.Query.form(XContracts2.News.Request.GetQuery.self).atLeast(1, "news.fields") { $0.newsFields?.elements.count }
+        HTTP.Query.form(XContracts2.News.Request.GetQuery.self).minimum(1, "news.fields") { $0.newsFields?.elements.count }
     }
 
     public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, XContracts2.News.Reply.GetHeaders>, HTTP.Reply.JSON<X.GetNewsResponse.Codec>>, X.Failure.Refusal>

@@ -35,10 +35,10 @@ extension XContracts2.Spaces.GetQuery: HTTP.Operation {
         "2/spaces"
         HTTP.Query.form(
             XContracts2.Spaces.Request.GetQuery.self
-        ).atLeast(1, "ids") { $0.ids.elements.count }.atLeast(
+        ).minimum(1, "ids") { $0.ids.elements.count }.minimum(
             1,
             "space.fields"
-        ) { $0.spaceFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "topic.fields") {
+        ) { $0.spaceFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "topic.fields") {
             $0.topicFields?.elements.count
         }
     }
@@ -59,10 +59,10 @@ extension XContracts2.Spaces.GetId: HTTP.Operation {
         \.id
         HTTP.Query.form(
             XContracts2.Spaces.Request.GetIdQuery.self
-        ).atLeast(
+        ).minimum(
             1,
             "space.fields"
-        ) { $0.spaceFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "topic.fields") {
+        ) { $0.spaceFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "topic.fields") {
             $0.topicFields?.elements.count
         }
     }

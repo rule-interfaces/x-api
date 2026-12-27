@@ -31,10 +31,10 @@ extension XContracts3.Users.By.Get: HTTP.Operation {
         "2/users/by"
         HTTP.Query.form(
             XContracts3.Users.By.Request.GetQuery.self
-        ).atLeast(1, "usernames") { $0.usernames.elements.count }.atLeast(
+        ).minimum(1, "usernames") { $0.usernames.elements.count }.minimum(
             1,
             "user.fields"
-        ) { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+        ) { $0.userFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "post.fields") {
             $0.postFields?.elements.count
         }
     }

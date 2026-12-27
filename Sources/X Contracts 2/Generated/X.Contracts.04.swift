@@ -35,7 +35,7 @@ extension XContracts2.Compliance.Jobs.Upload.Replace: HTTP.Operation {
         "2/compliance/jobs"
         \.id
         "upload"
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Upload.Request.ReplaceQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Upload.Request.ReplaceQuery.self).minimum(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
         HTTP.Body.Coded(HTTP.Body.Octets())
     }
 

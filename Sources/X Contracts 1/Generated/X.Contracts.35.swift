@@ -33,7 +33,7 @@ extension XContracts1.Chat.Conversations.Events.Get: HTTP.Operation {
         "2/chat/conversations"
         \.id
         "events"
-        HTTP.Query.form(XContracts1.Chat.Conversations.Events.Request.GetQuery.self).atLeast(1, "chat_message_event.fields") { $0.chatMessageEventFields?.elements.count }
+        HTTP.Query.form(XContracts1.Chat.Conversations.Events.Request.GetQuery.self).minimum(1, "chat_message_event.fields") { $0.chatMessageEventFields?.elements.count }
     }
 
     public static var reply:

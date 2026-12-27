@@ -45,7 +45,7 @@ extension XContracts1.Broadcasts.Chat.Mutes.Get: HTTP.Operation {
         "2/broadcasts/chat/mutes"
         HTTP.Query.form(
             XContracts1.Broadcasts.Chat.Mutes.Request.GetQuery.self
-        ).atLeast(1, "broadcast_chat_mute.fields") { $0.broadcastChatMuteFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+        ).minimum(1, "broadcast_chat_mute.fields") { $0.broadcastChatMuteFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }

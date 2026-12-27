@@ -34,7 +34,7 @@ extension XContracts2.Communities.Get: HTTP.Operation {
         HTTP.Segments.Except("2/communities/search")
         "2/communities"
         \.id
-        HTTP.Query.form(XContracts2.Communities.Request.GetQuery.self).atLeast(1, "community.fields") { $0.communityFields?.elements.count }
+        HTTP.Query.form(XContracts2.Communities.Request.GetQuery.self).minimum(1, "community.fields") { $0.communityFields?.elements.count }
     }
 
     public static var reply:

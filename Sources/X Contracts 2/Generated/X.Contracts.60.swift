@@ -28,7 +28,7 @@ extension XContracts2.Trends.Locations.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/trends/locations"
-        HTTP.Query.form(XContracts2.Trends.Locations.Request.GetQuery.self).atLeast(1, "trend_location.fields") { $0.trendLocationFields?.elements.count }
+        HTTP.Query.form(XContracts2.Trends.Locations.Request.GetQuery.self).minimum(1, "trend_location.fields") { $0.trendLocationFields?.elements.count }
     }
 
     public static var reply:

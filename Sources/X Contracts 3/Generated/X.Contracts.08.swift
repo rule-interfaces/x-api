@@ -36,13 +36,13 @@ extension XContracts3.Tweets.Firehose.Stream.Lang.Ja.Get: HTTP.Operation {
         "2/tweets/firehose/stream/lang/ja"
         HTTP.Query.form(
             XContracts3.Tweets.Firehose.Stream.Lang.Ja.Request.GetQuery.self
-        ).atLeast(
+        ).minimum(
             1,
             "tweet.fields"
-        ) { $0.tweetFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(
+        ) { $0.tweetFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(
             1,
             "media.fields"
-        ) { $0.mediaFields?.elements.count }.atLeast(1, "poll.fields") { $0.pollFields?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "place.fields") {
+        ) { $0.mediaFields?.elements.count }.minimum(1, "poll.fields") { $0.pollFields?.elements.count }.minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "place.fields") {
             $0.placeFields?.elements.count
         }
     }

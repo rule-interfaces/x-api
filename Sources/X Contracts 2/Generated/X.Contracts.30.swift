@@ -32,7 +32,7 @@ extension XContracts2.Media.Analytics.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/media/analytics"
-        HTTP.Query.form(XContracts2.Media.Analytics.Request.GetQuery.self).atLeast(1, "media_keys") { $0.mediaKeys.elements.count }.atLeast(1, "media_analytics.fields") {
+        HTTP.Query.form(XContracts2.Media.Analytics.Request.GetQuery.self).minimum(1, "media_keys") { $0.mediaKeys.elements.count }.minimum(1, "media_analytics.fields") {
             $0.mediaAnalyticsFields?.elements.count
         }
     }

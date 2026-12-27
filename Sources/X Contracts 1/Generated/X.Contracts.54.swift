@@ -35,7 +35,7 @@ extension XContracts1.Chat.MessageRequests.GetQuery: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/chat/message_requests"
-        HTTP.Query.form(XContracts1.Chat.MessageRequests.Request.GetQuery.self).atLeast(1, "chat_message_request.fields") { $0.chatMessageRequestFields?.elements.count }
+        HTTP.Query.form(XContracts1.Chat.MessageRequests.Request.GetQuery.self).minimum(1, "chat_message_request.fields") { $0.chatMessageRequestFields?.elements.count }
     }
 
     public static var reply:
@@ -54,7 +54,7 @@ extension XContracts1.Chat.MessageRequests.GetId: HTTP.Operation {
         .get
         "2/chat/message_requests"
         \.id
-        HTTP.Query.form(XContracts1.Chat.MessageRequests.Request.GetIdQuery.self).atLeast(1, "chat_message_request_detail.fields") { $0.chatMessageRequestDetailFields?.elements.count }
+        HTTP.Query.form(XContracts1.Chat.MessageRequests.Request.GetIdQuery.self).minimum(1, "chat_message_request_detail.fields") { $0.chatMessageRequestDetailFields?.elements.count }
     }
 
     public static var reply:

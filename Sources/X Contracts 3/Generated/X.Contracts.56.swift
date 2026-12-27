@@ -41,7 +41,7 @@ extension XContracts3.Users.FollowedLists.Get: HTTP.Operation {
         "followed_lists"
         HTTP.Query.form(
             XContracts3.Users.FollowedLists.Request.GetQuery.self
-        ).atLeast(1, "list.fields") { $0.listFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+        ).minimum(1, "list.fields") { $0.listFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }

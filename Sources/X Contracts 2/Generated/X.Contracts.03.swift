@@ -32,7 +32,7 @@ extension XContracts2.Compliance.Jobs.Download.Get: HTTP.Operation {
         "2/compliance/jobs"
         \.id
         "download"
-        HTTP.Query.form(XContracts2.Compliance.Jobs.Download.Request.GetQuery.self).atLeast(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
+        HTTP.Query.form(XContracts2.Compliance.Jobs.Download.Request.GetQuery.self).minimum(1, "compliance_job.fields") { $0.complianceJobFields?.elements.count }
     }
 
     public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, XContracts2.Compliance.Jobs.Download.Reply.GetHeaders>, HTTP.Reply.Octets>, X.Failure.Refusal> {

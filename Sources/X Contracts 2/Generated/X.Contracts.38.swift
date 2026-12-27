@@ -28,7 +28,7 @@ extension XContracts2.News.Search.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/news/search"
-        HTTP.Query.form(XContracts2.News.Search.Request.GetQuery.self).atLeast(1, "news.fields") { $0.newsFields?.elements.count }
+        HTTP.Query.form(XContracts2.News.Search.Request.GetQuery.self).minimum(1, "news.fields") { $0.newsFields?.elements.count }
     }
 
     public static var reply:

@@ -30,7 +30,7 @@ extension XContracts3.Users.PersonalizedTrends.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2/users/personalized_trends"
-        HTTP.Query.form(XContracts3.Users.PersonalizedTrends.Request.GetQuery.self).atLeast(1, "personalized_trend.fields") { $0.personalizedTrendFields?.elements.count }
+        HTTP.Query.form(XContracts3.Users.PersonalizedTrends.Request.GetQuery.self).minimum(1, "personalized_trend.fields") { $0.personalizedTrendFields?.elements.count }
     }
 
     public static var reply:

@@ -42,7 +42,7 @@ extension XContracts3.Users.Following.Get: HTTP.Operation {
         "following"
         HTTP.Query.form(
             XContracts3.Users.Following.Request.GetQuery.self
-        ).atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "post.fields") {
+        ).minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "post.fields") {
             $0.postFields?.elements.count
         }
     }

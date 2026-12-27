@@ -32,10 +32,10 @@ extension XContracts2.Spaces.By.CreatorIds.Get: HTTP.Operation {
         "2/spaces/by/creator_ids"
         HTTP.Query.form(
             XContracts2.Spaces.By.CreatorIds.Request.GetQuery.self
-        ).atLeast(1, "user_ids") { $0.userIds.elements.count }.atLeast(
+        ).minimum(1, "user_ids") { $0.userIds.elements.count }.minimum(
             1,
             "space.fields"
-        ) { $0.spaceFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") { $0.userFields?.elements.count }.atLeast(1, "topic.fields") {
+        ) { $0.spaceFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") { $0.userFields?.elements.count }.minimum(1, "topic.fields") {
             $0.topicFields?.elements.count
         }
     }

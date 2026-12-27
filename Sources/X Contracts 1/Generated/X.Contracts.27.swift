@@ -54,7 +54,7 @@ extension XContracts1.Calls.Get: HTTP.Operation {
         \.id
         HTTP.Query.form(
             XContracts1.Calls.Request.GetQuery.self
-        ).atLeast(1, "call.fields") { $0.callFields?.elements.count }.atLeast(1, "expansions") { $0.expansions?.elements.count }.atLeast(1, "user.fields") {
+        ).minimum(1, "call.fields") { $0.callFields?.elements.count }.minimum(1, "expansions") { $0.expansions?.elements.count }.minimum(1, "user.fields") {
             $0.userFields?.elements.count
         }
     }
