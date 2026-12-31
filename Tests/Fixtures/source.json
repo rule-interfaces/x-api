@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/xdevplatform/xdk/main/specs/openapi.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xdevplatform/xdk/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
