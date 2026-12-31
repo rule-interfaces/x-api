@@ -76,7 +76,7 @@ extension XContracts1.Broadcasts.State {
 }
 
 extension XContracts1.Broadcasts.State.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

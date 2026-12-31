@@ -119,7 +119,7 @@ extension XContracts3.Tweets.Search.Stream.Rules {
 }
 
 extension XContracts3.Tweets.Search.Stream.Rules.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -131,7 +131,7 @@ extension XContracts3.Tweets.Search.Stream.Rules.Reply {
 }
 
 extension XContracts3.Tweets.Search.Stream.Rules.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

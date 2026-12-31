@@ -139,7 +139,7 @@ extension XContracts3.Users.PublicKeys {
 }
 
 extension XContracts3.Users.PublicKeys.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -151,7 +151,7 @@ extension XContracts3.Users.PublicKeys.Reply {
 }
 
 extension XContracts3.Users.PublicKeys.Reply {
-    public struct GetIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -163,7 +163,7 @@ extension XContracts3.Users.PublicKeys.Reply {
 }
 
 extension XContracts3.Users.PublicKeys.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

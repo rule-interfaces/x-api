@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_2
-public import X_Types
 
 extension X.Path {
     public struct Lists: Sendable {
@@ -14,14 +13,22 @@ extension X.Path {
 }
 
 extension X.Path.Lists {
-    public func create(_ headers: XContracts2.Lists.Request.CreateHeaders, _ request: XContracts2.Lists.Request.Create) async throws(X.Failure) -> X.CreateListsResponse {
-        try await self.contract.lists.create(headers, request).body
+    public func create(name: String, description: String? = nil, private: Bool? = nil, idempotencyKey: String? = nil) async throws(X.Failure) -> X.CreateListsResponse {
+        try await self.contract.lists.create(
+            XContracts2.Lists.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts2.Lists.Request.Create(name: name, description: description, private: `private`)
+        ).body
     }
 
     public func createReply(
-        _ headers: XContracts2.Lists.Request.CreateHeaders,
-        _ request: XContracts2.Lists.Request.Create
+        name: String,
+        description: String? = nil,
+        private: Bool? = nil,
+        idempotencyKey: String? = nil
     ) async throws(X.Failure) -> HTTP.Reply.Message<XContracts2.Lists.Reply.CreateHeaders, X.CreateListsResponse> {
-        try await self.contract.lists.create(headers, request)
+        try await self.contract.lists.create(
+            XContracts2.Lists.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts2.Lists.Request.Create(name: name, description: description, private: `private`)
+        )
     }
 }

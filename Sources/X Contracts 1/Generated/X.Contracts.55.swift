@@ -106,7 +106,7 @@ extension XContracts1.Chat.Settings {
 }
 
 extension XContracts1.Chat.Settings.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -118,7 +118,7 @@ extension XContracts1.Chat.Settings.Reply {
 }
 
 extension XContracts1.Chat.Settings.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

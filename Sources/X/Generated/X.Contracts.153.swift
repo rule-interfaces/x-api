@@ -2,7 +2,7 @@ public import Form
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_3
-public import X_Types
+public import X_Types_1
 
 extension X.Path {
     public struct Tweets: Sendable {
@@ -37,8 +37,48 @@ extension X.Path.Tweets {
         ).body
     }
 
-    public func create(_ headers: XContracts3.Tweets.Request.CreateHeaders, _ request: XContracts3.Tweets.Request.Create) async throws(X.Failure) -> X.CreatePostsResponse {
-        try await self.contract.tweets.create(headers, request).body
+    public func create(
+        cardUri: String? = nil,
+        clip: X.CreatePostsClip? = nil,
+        communityId: String? = nil,
+        directMessageDeepLink: String? = nil,
+        editOptions: X.CreatePostsEditOptions? = nil,
+        forSuperFollowersOnly: Bool? = nil,
+        geo: X.CreatePostsGeo? = nil,
+        madeWithAi: Bool? = nil,
+        media: X.CreatePostsMedia? = nil,
+        nullcast: Bool? = nil,
+        paidPartnership: Bool? = nil,
+        poll: X.CreatePostsPoll? = nil,
+        quoteTweetId: String? = nil,
+        reply: X.CreatePostsReply? = nil,
+        replySettings: XContracts3.Tweets.Request.Create.ReplySettings? = nil,
+        shareWithFollowers: Bool? = nil,
+        text: String? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(X.Failure) -> X.CreatePostsResponse {
+        try await self.contract.tweets.create(
+            XContracts3.Tweets.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Tweets.Request.Create(
+                cardUri: cardUri,
+                clip: clip,
+                communityId: communityId,
+                directMessageDeepLink: directMessageDeepLink,
+                editOptions: editOptions,
+                forSuperFollowersOnly: forSuperFollowersOnly,
+                geo: geo,
+                madeWithAi: madeWithAi,
+                media: media,
+                nullcast: nullcast,
+                paidPartnership: paidPartnership,
+                poll: poll,
+                quoteTweetId: quoteTweetId,
+                reply: reply,
+                replySettings: replySettings,
+                shareWithFollowers: shareWithFollowers,
+                text: text
+            )
+        ).body
     }
 
     public func getReply(
@@ -64,9 +104,46 @@ extension X.Path.Tweets {
     }
 
     public func createReply(
-        _ headers: XContracts3.Tweets.Request.CreateHeaders,
-        _ request: XContracts3.Tweets.Request.Create
+        cardUri: String? = nil,
+        clip: X.CreatePostsClip? = nil,
+        communityId: String? = nil,
+        directMessageDeepLink: String? = nil,
+        editOptions: X.CreatePostsEditOptions? = nil,
+        forSuperFollowersOnly: Bool? = nil,
+        geo: X.CreatePostsGeo? = nil,
+        madeWithAi: Bool? = nil,
+        media: X.CreatePostsMedia? = nil,
+        nullcast: Bool? = nil,
+        paidPartnership: Bool? = nil,
+        poll: X.CreatePostsPoll? = nil,
+        quoteTweetId: String? = nil,
+        reply: X.CreatePostsReply? = nil,
+        replySettings: XContracts3.Tweets.Request.Create.ReplySettings? = nil,
+        shareWithFollowers: Bool? = nil,
+        text: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(X.Failure) -> HTTP.Reply.Message<XContracts3.Tweets.Reply.CreateHeaders, X.CreatePostsResponse> {
-        try await self.contract.tweets.create(headers, request)
+        try await self.contract.tweets.create(
+            XContracts3.Tweets.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Tweets.Request.Create(
+                cardUri: cardUri,
+                clip: clip,
+                communityId: communityId,
+                directMessageDeepLink: directMessageDeepLink,
+                editOptions: editOptions,
+                forSuperFollowersOnly: forSuperFollowersOnly,
+                geo: geo,
+                madeWithAi: madeWithAi,
+                media: media,
+                nullcast: nullcast,
+                paidPartnership: paidPartnership,
+                poll: poll,
+                quoteTweetId: quoteTweetId,
+                reply: reply,
+                replySettings: replySettings,
+                shareWithFollowers: shareWithFollowers,
+                text: text
+            )
+        )
     }
 }

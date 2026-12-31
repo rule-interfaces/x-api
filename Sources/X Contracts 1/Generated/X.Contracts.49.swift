@@ -84,7 +84,7 @@ extension XContracts1.Chat.Conversations.ScreenCapture {
 }
 
 extension XContracts1.Chat.Conversations.ScreenCapture.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

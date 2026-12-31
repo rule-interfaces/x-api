@@ -74,7 +74,7 @@ extension XContracts2.DmConversations.With {
 }
 
 extension XContracts2.DmConversations.With.Reply {
-    public struct MessagesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct MessagesHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

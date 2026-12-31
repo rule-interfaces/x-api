@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_2
-public import X_Types
 
 extension X.Path.Compliance {
     public struct Jobs: Sendable {
@@ -22,8 +21,16 @@ extension X.Path.Compliance.Jobs {
         try await self.contract.compliance.jobs.get(XContracts2.Compliance.Jobs.Request.GetQuery(type: type, status: status, complianceJobFields: complianceJobFields)).body
     }
 
-    public func create(_ query: XContracts2.Compliance.Jobs.Request.CreateQuery, _ request: XContracts2.Compliance.Jobs.Request.Create) async throws(X.Failure) -> X.CreateComplianceJobsResponse {
-        try await self.contract.compliance.jobs.create(query, request).body
+    public func create(
+        type: XContracts2.Compliance.Jobs.Request.Create.TypeValue,
+        complianceJobFields: X.Joined<XContracts2.Compliance.Jobs.Request.CreateQuery.ComplianceJobFields>? = nil,
+        name: String? = nil,
+        resumable: Bool? = nil
+    ) async throws(X.Failure) -> X.CreateComplianceJobsResponse {
+        try await self.contract.compliance.jobs.create(
+            XContracts2.Compliance.Jobs.Request.CreateQuery(complianceJobFields: complianceJobFields),
+            XContracts2.Compliance.Jobs.Request.Create(type: type, name: name, resumable: resumable)
+        ).body
     }
 
     public func getReply(
@@ -35,9 +42,14 @@ extension X.Path.Compliance.Jobs {
     }
 
     public func createReply(
-        _ query: XContracts2.Compliance.Jobs.Request.CreateQuery,
-        _ request: XContracts2.Compliance.Jobs.Request.Create
+        type: XContracts2.Compliance.Jobs.Request.Create.TypeValue,
+        complianceJobFields: X.Joined<XContracts2.Compliance.Jobs.Request.CreateQuery.ComplianceJobFields>? = nil,
+        name: String? = nil,
+        resumable: Bool? = nil
     ) async throws(X.Failure) -> HTTP.Reply.Message<XContracts2.Compliance.Jobs.Reply.CreateHeaders, X.CreateComplianceJobsResponse> {
-        try await self.contract.compliance.jobs.create(query, request)
+        try await self.contract.compliance.jobs.create(
+            XContracts2.Compliance.Jobs.Request.CreateQuery(complianceJobFields: complianceJobFields),
+            XContracts2.Compliance.Jobs.Request.Create(type: type, name: name, resumable: resumable)
+        )
     }
 }

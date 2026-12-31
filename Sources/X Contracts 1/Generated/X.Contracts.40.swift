@@ -73,7 +73,7 @@ extension XContracts1.Chat.Conversations.JoinRequests {
 }
 
 extension XContracts1.Chat.Conversations.JoinRequests.Reply {
-    public struct AcceptHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AcceptHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

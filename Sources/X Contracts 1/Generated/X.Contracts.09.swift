@@ -204,7 +204,7 @@ extension XContracts1.Activity.Subscriptions {
 }
 
 extension XContracts1.Activity.Subscriptions.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -216,7 +216,7 @@ extension XContracts1.Activity.Subscriptions.Reply {
 }
 
 extension XContracts1.Activity.Subscriptions.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -228,7 +228,7 @@ extension XContracts1.Activity.Subscriptions.Reply {
 }
 
 extension XContracts1.Activity.Subscriptions.Reply {
-    public struct DeleteQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -240,7 +240,7 @@ extension XContracts1.Activity.Subscriptions.Reply {
 }
 
 extension XContracts1.Activity.Subscriptions.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -252,7 +252,7 @@ extension XContracts1.Activity.Subscriptions.Reply {
 }
 
 extension XContracts1.Activity.Subscriptions.Reply {
-    public struct DeleteSubscriptionIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteSubscriptionIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

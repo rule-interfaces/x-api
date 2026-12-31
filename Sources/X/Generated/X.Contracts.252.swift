@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_4
-public import X_Types
 
 extension X.Path {
     public struct Webhook: Sendable {

@@ -89,7 +89,7 @@ extension XContracts1.Chat.Conversations.Members {
 }
 
 extension XContracts1.Chat.Conversations.Members.Reply {
-    public struct AddHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AddHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

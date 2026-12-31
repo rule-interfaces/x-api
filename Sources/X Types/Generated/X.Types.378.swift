@@ -8,6 +8,7 @@ extension X {
         public var source: X.User?
         public var target: X.User?
 
+        @inline(never)
         public init(source: X.User? = nil, target: X.User? = nil) {
             self.source = source
             self.target = target

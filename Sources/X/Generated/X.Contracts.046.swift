@@ -5,7 +5,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import X_Contracts_1
-public import X_Types
 
 extension X.Path.Chat {
     public struct Conversations: Sendable {

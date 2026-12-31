@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_3
-public import X_Types
 public import X_Types_1
 
 extension X.Path.Users.Item {
@@ -41,8 +40,12 @@ extension X.Path.Users.Item.Bookmarks {
         ).body
     }
 
-    public func create(_ headers: XContracts3.Users.Bookmarks.Request.CreateHeaders, _ request: XContracts3.Users.Bookmarks.Request.Create) async throws(X.Failure) -> X.CreateUsersBookmarkResponse {
-        try await self.contract.users.bookmarks.create(id: self.id, headers, request).body
+    public func create(folderId: String? = nil, tweetId: String? = nil, tweetIds: [String]? = nil, idempotencyKey: String? = nil) async throws(X.Failure) -> X.CreateUsersBookmarkResponse {
+        try await self.contract.users.bookmarks.create(
+            id: self.id,
+            XContracts3.Users.Bookmarks.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Users.Bookmarks.Request.Create(folderId: folderId, tweetId: tweetId, tweetIds: tweetIds)
+        ).body
     }
 
     public func getReply(
@@ -71,9 +74,15 @@ extension X.Path.Users.Item.Bookmarks {
     }
 
     public func createReply(
-        _ headers: XContracts3.Users.Bookmarks.Request.CreateHeaders,
-        _ request: XContracts3.Users.Bookmarks.Request.Create
+        folderId: String? = nil,
+        tweetId: String? = nil,
+        tweetIds: [String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(X.Failure) -> HTTP.Reply.Message<XContracts3.Users.Bookmarks.Reply.CreateHeaders, X.CreateUsersBookmarkResponse> {
-        try await self.contract.users.bookmarks.create(id: self.id, headers, request)
+        try await self.contract.users.bookmarks.create(
+            id: self.id,
+            XContracts3.Users.Bookmarks.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Users.Bookmarks.Request.Create(folderId: folderId, tweetId: tweetId, tweetIds: tweetIds)
+        )
     }
 }

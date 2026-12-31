@@ -107,7 +107,7 @@ extension XContracts2.Likes.Sample10.Stream {
 }
 
 extension XContracts2.Likes.Sample10.Stream.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

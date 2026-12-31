@@ -66,7 +66,7 @@ extension XContracts1.Chat.Media.Upload.Initialize {
 }
 
 extension XContracts1.Chat.Media.Upload.Initialize.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

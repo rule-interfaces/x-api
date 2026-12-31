@@ -105,7 +105,7 @@ extension XContracts2.Media.Subtitles {
 }
 
 extension XContracts2.Media.Subtitles.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -117,7 +117,7 @@ extension XContracts2.Media.Subtitles.Reply {
 }
 
 extension XContracts2.Media.Subtitles.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

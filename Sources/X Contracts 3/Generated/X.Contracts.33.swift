@@ -42,7 +42,7 @@ extension XContracts3.Usage.Credits {
 }
 
 extension XContracts3.Usage.Credits.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

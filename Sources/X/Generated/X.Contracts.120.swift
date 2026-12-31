@@ -3,7 +3,6 @@ public import HTTP_Router
 public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import X_Contracts_2
-public import X_Types
 
 extension X.Path.Media {
     public struct Upload: Sendable {

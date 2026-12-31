@@ -3,7 +3,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import X_Contracts_3
-public import X_Types
 
 extension X.Path.Tweets.Counts {
     public struct Recent: Sendable {

@@ -100,7 +100,7 @@ extension XContracts2.Media {
 }
 
 extension XContracts2.Media.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -112,7 +112,7 @@ extension XContracts2.Media.Reply {
 }
 
 extension XContracts2.Media.Reply {
-    public struct GetMediaKeyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetMediaKeyHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

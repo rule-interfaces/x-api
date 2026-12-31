@@ -83,7 +83,7 @@ extension XContracts2.Spaces.Buyers {
 }
 
 extension XContracts2.Spaces.Buyers.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

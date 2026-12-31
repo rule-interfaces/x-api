@@ -69,7 +69,7 @@ extension XContracts3.Users.Retweets {
 }
 
 extension XContracts3.Users.Retweets.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -94,7 +94,7 @@ extension XContracts3.Users.Retweets {
 }
 
 extension XContracts3.Users.Retweets.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var idempotencyReplayed: String?
         public var xRequestId: String?
@@ -108,7 +108,7 @@ extension XContracts3.Users.Retweets.Reply {
 }
 
 extension XContracts3.Users.Retweets.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

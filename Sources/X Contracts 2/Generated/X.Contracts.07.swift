@@ -45,7 +45,7 @@ extension XContracts2.Connections.All {
 }
 
 extension XContracts2.Connections.All.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -72,7 +72,7 @@ extension XContracts2.Compliance.Jobs.Upload {
 }
 
 extension XContracts2.Compliance.Jobs.Upload.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

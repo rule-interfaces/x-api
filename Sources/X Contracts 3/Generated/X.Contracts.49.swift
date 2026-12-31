@@ -146,7 +146,7 @@ extension XContracts3.Users.Bookmarks.Folders {
 }
 
 extension XContracts3.Users.Bookmarks.Folders.Reply {
-    public struct GetIdQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetIdQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -158,7 +158,7 @@ extension XContracts3.Users.Bookmarks.Folders.Reply {
 }
 
 extension XContracts3.Users.Bookmarks.Folders.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -170,7 +170,7 @@ extension XContracts3.Users.Bookmarks.Folders.Reply {
 }
 
 extension XContracts3.Users.Bookmarks.Folders.Reply {
-    public struct GetIdFolderIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetIdFolderIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

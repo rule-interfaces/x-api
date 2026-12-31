@@ -185,7 +185,7 @@ extension XContracts2.DmEvents {
 }
 
 extension XContracts2.DmEvents.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -197,7 +197,7 @@ extension XContracts2.DmEvents.Reply {
 }
 
 extension XContracts2.DmEvents.Reply {
-    public struct GetEventIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetEventIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -209,7 +209,7 @@ extension XContracts2.DmEvents.Reply {
 }
 
 extension XContracts2.DmEvents.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

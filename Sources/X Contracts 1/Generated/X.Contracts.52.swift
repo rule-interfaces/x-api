@@ -117,7 +117,7 @@ extension XContracts1.Chat.Media.Upload {
 }
 
 extension XContracts1.Chat.Media.Upload.Reply {
-    public struct AppendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AppendHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -129,7 +129,7 @@ extension XContracts1.Chat.Media.Upload.Reply {
 }
 
 extension XContracts1.Chat.Media.Upload.Reply {
-    public struct FinalizeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FinalizeHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -145,7 +145,7 @@ extension XContracts2.Media.Upload {
 }
 
 extension XContracts2.Media.Upload.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -157,7 +157,7 @@ extension XContracts2.Media.Upload.Reply {
 }
 
 extension XContracts2.Media.Upload.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -169,7 +169,7 @@ extension XContracts2.Media.Upload.Reply {
 }
 
 extension XContracts2.Media.Upload.Reply {
-    public struct AppendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AppendHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -181,7 +181,7 @@ extension XContracts2.Media.Upload.Reply {
 }
 
 extension XContracts2.Media.Upload.Reply {
-    public struct FinalizeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FinalizeHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

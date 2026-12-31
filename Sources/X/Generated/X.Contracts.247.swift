@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_3
-public import X_Types
 
 extension X.Path.SourceUser.Blocking {
     public struct Item: Sendable {

@@ -2,7 +2,6 @@ public import Byte
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_2
-public import X_Types
 
 extension X.Path.Compliance.Jobs.Item {
     public struct Upload: Sendable {

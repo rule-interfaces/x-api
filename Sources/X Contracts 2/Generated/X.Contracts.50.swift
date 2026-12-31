@@ -47,7 +47,7 @@ extension XContracts2.Sources.StreamKey {
 }
 
 extension XContracts2.Sources.StreamKey.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -71,7 +71,7 @@ extension XContracts3.Tweets.Label.Stream {
 }
 
 extension XContracts3.Tweets.Label.Stream.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

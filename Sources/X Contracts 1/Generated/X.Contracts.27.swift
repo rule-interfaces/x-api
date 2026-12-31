@@ -171,7 +171,7 @@ extension XContracts1.Calls {
 }
 
 extension XContracts1.Calls.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -183,7 +183,7 @@ extension XContracts1.Calls.Reply {
 }
 
 extension XContracts1.Calls.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -195,7 +195,7 @@ extension XContracts1.Calls.Reply {
 }
 
 extension XContracts1.Calls.Reply {
-    public struct JoinHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct JoinHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -207,7 +207,7 @@ extension XContracts1.Calls.Reply {
 }
 
 extension XContracts1.Calls.Reply {
-    public struct LeaveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct LeaveHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

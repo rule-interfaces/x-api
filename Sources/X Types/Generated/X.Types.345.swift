@@ -45,6 +45,7 @@ extension X {
         public var username: String?
         public var withheld: X.PostWithheld?
 
+        @inline(never)
         public init(
             article: JSON? = nil,
             articleTitle: JSON? = nil,

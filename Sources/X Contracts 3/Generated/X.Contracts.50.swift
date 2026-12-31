@@ -144,7 +144,7 @@ extension XContracts3.Users.Bookmarks.Request {
 }
 
 extension XContracts3.Users.Bookmarks.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -173,7 +173,7 @@ extension XContracts3.Users.Bookmarks {
 }
 
 extension XContracts3.Users.Bookmarks.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -185,7 +185,7 @@ extension XContracts3.Users.Bookmarks.Reply {
 }
 
 extension XContracts3.Users.Bookmarks.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var idempotencyReplayed: String?
         public var xRequestId: String?
@@ -199,7 +199,7 @@ extension XContracts3.Users.Bookmarks.Reply {
 }
 
 extension XContracts3.Users.Bookmarks.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

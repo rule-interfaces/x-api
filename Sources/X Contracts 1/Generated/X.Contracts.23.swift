@@ -98,7 +98,7 @@ extension XContracts1.Calls.Calendar.Link {
 }
 
 extension XContracts1.Calls.Calendar.Link.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -110,7 +110,7 @@ extension XContracts1.Calls.Calendar.Link.Reply {
 }
 
 extension XContracts1.Calls.Calendar.Link.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

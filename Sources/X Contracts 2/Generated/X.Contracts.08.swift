@@ -127,7 +127,7 @@ extension XContracts2.Connections {
 }
 
 extension XContracts2.Connections.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -139,7 +139,7 @@ extension XContracts2.Connections.Reply {
 }
 
 extension XContracts2.Connections.Reply {
-    public struct DeleteRequestHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteRequestHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -151,7 +151,7 @@ extension XContracts2.Connections.Reply {
 }
 
 extension XContracts2.Connections.Reply {
-    public struct DeleteEndpointIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteEndpointIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

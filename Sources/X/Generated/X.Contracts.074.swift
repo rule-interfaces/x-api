@@ -3,7 +3,6 @@ public import HTTP_Router
 public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import X_Contracts_1
-public import X_Types
 
 extension X.Path.Chat.Media.Upload {
     public struct Item: Sendable {

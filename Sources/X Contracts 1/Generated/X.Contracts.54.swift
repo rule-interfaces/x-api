@@ -130,7 +130,7 @@ extension XContracts1.Chat.MessageRequests {
 }
 
 extension XContracts1.Chat.MessageRequests.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -142,7 +142,7 @@ extension XContracts1.Chat.MessageRequests.Reply {
 }
 
 extension XContracts1.Chat.MessageRequests.Reply {
-    public struct GetIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -154,7 +154,7 @@ extension XContracts1.Chat.MessageRequests.Reply {
 }
 
 extension XContracts1.Chat.MessageRequests.Reply {
-    public struct AcceptHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AcceptHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

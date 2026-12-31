@@ -61,7 +61,7 @@ extension XContracts2.News {
 }
 
 extension XContracts2.News.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

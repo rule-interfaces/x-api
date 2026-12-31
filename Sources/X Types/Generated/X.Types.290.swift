@@ -9,6 +9,7 @@ extension X {
         public var errors: [X.Problem]?
         public var includes: X.Expansions?
 
+        @inline(never)
         public init(data: X.User? = nil, errors: [X.Problem]? = nil, includes: X.Expansions? = nil) {
             self.data = data
             self.errors = errors

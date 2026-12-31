@@ -488,7 +488,7 @@ extension XContracts1.Chat.Conversations {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -500,7 +500,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct GetIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -512,7 +512,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -524,7 +524,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -536,7 +536,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct DeleteIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -548,7 +548,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct MuteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct MuteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -560,7 +560,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct ReadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReadHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -572,7 +572,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct TypingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TypingHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -584,7 +584,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct UnarchiveHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnarchiveHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -596,7 +596,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct UnmuteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnmuteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -608,7 +608,7 @@ extension XContracts1.Chat.Conversations.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Reply {
-    public struct UnreadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnreadHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

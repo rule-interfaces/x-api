@@ -122,7 +122,7 @@ extension XContracts1.Chat.Conversations.Keys {
 }
 
 extension XContracts1.Chat.Conversations.Keys.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -134,7 +134,7 @@ extension XContracts1.Chat.Conversations.Keys.Reply {
 }
 
 extension XContracts1.Chat.Conversations.Keys.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

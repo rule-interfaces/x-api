@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import X_Contracts_3
-public import X_Types
 
 extension X.Path.Users.Item {
     public struct Retweets: Sendable {
@@ -15,14 +14,19 @@ extension X.Path.Users.Item {
 }
 
 extension X.Path.Users.Item.Retweets {
-    public func create(_ headers: XContracts3.Users.Retweets.Request.CreateHeaders, _ request: XContracts3.Users.Retweets.Request.Create) async throws(X.Failure) -> X.RepostPostResponse {
-        try await self.contract.users.retweets.create(id: self.id, headers, request).body
+    public func create(tweetId: String, idempotencyKey: String? = nil) async throws(X.Failure) -> X.RepostPostResponse {
+        try await self.contract.users.retweets.create(
+            id: self.id,
+            XContracts3.Users.Retweets.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Users.Retweets.Request.Create(tweetId: tweetId)
+        ).body
     }
 
-    public func createReply(
-        _ headers: XContracts3.Users.Retweets.Request.CreateHeaders,
-        _ request: XContracts3.Users.Retweets.Request.Create
-    ) async throws(X.Failure) -> HTTP.Reply.Message<XContracts3.Users.Retweets.Reply.CreateHeaders, X.RepostPostResponse> {
-        try await self.contract.users.retweets.create(id: self.id, headers, request)
+    public func createReply(tweetId: String, idempotencyKey: String? = nil) async throws(X.Failure) -> HTTP.Reply.Message<XContracts3.Users.Retweets.Reply.CreateHeaders, X.RepostPostResponse> {
+        try await self.contract.users.retweets.create(
+            id: self.id,
+            XContracts3.Users.Retweets.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XContracts3.Users.Retweets.Request.Create(tweetId: tweetId)
+        )
     }
 }

@@ -55,7 +55,7 @@ extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.List {
 }
 
 extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.List.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

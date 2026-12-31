@@ -10,6 +10,7 @@ extension X {
         public var includes: X.Expansions?
         public var matchingRules: [X.StreamPostsResponse.MatchingRules]?
 
+        @inline(never)
         public init(data: X.Post? = nil, errors: [X.Problem]? = nil, includes: X.Expansions? = nil, matchingRules: [X.StreamPostsResponse.MatchingRules]? = nil) {
             self.data = data
             self.errors = errors

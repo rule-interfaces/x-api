@@ -70,7 +70,7 @@ extension XContracts1.Chat.Conversations.Admins {
 }
 
 extension XContracts1.Chat.Conversations.Admins.Reply {
-    public struct AddHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AddHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

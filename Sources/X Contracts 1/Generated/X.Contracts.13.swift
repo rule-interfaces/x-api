@@ -81,7 +81,7 @@ extension XContracts1.Bots.Token {
 }
 
 extension XContracts1.Bots.Token.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -93,7 +93,7 @@ extension XContracts1.Bots.Token.Reply {
 }
 
 extension XContracts1.Bots.Token.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

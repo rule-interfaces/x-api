@@ -84,7 +84,7 @@ extension XContracts3.Users.Followers {
 }
 
 extension XContracts3.Users.Followers.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

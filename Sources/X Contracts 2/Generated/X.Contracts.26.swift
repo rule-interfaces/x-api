@@ -70,7 +70,7 @@ extension XContracts2.Media.Amplify.Posts {
 }
 
 extension XContracts2.Media.Amplify.Posts.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

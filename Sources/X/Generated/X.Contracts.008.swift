@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import JSON
 public import X_Contracts_1
-public import X_Types
 
 extension X.Path.AccountActivity.Webhook.Subscriptions {
     public struct All: Sendable {

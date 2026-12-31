@@ -115,7 +115,7 @@ extension XContracts2.DmConversations {
 }
 
 extension XContracts2.DmConversations.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -127,7 +127,7 @@ extension XContracts2.DmConversations.Reply {
 }
 
 extension XContracts2.DmConversations.Reply {
-    public struct MessagesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct MessagesHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -74,7 +74,7 @@ extension XContracts1.Account {
 }
 
 extension XContracts1.Account.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -86,7 +86,7 @@ extension XContracts1.Account.Reply {
 }
 
 extension XContracts1.Account.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -45,7 +45,7 @@ extension XContracts1.Articles {
 }
 
 extension XContracts1.Articles.Reply {
-    public struct PublishHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PublishHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

@@ -220,7 +220,7 @@ extension XContracts1.Broadcasts.Chat.Mutes {
 }
 
 extension XContracts1.Broadcasts.Chat.Mutes.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -232,7 +232,7 @@ extension XContracts1.Broadcasts.Chat.Mutes.Reply {
 }
 
 extension XContracts1.Broadcasts.Chat.Mutes.Reply {
-    public struct CreateRequestHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateRequestHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -244,7 +244,7 @@ extension XContracts1.Broadcasts.Chat.Mutes.Reply {
 }
 
 extension XContracts1.Broadcasts.Chat.Mutes.Reply {
-    public struct DeleteUserIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteUserIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -256,7 +256,7 @@ extension XContracts1.Broadcasts.Chat.Mutes.Reply {
 }
 
 extension XContracts1.Broadcasts.Chat.Mutes.Reply {
-    public struct CreateIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -268,7 +268,7 @@ extension XContracts1.Broadcasts.Chat.Mutes.Reply {
 }
 
 extension XContracts1.Broadcasts.Chat.Mutes.Reply {
-    public struct DeleteIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteIdHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 

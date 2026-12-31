@@ -117,7 +117,7 @@ extension XContracts1.AccountActivity.Webhooks.Subscriptions.All {
 }
 
 extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -129,7 +129,7 @@ extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.Reply {
 }
 
 extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
@@ -141,7 +141,7 @@ extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.Reply {
 }
 
 extension XContracts1.AccountActivity.Webhooks.Subscriptions.All.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var apiVersion: String?
         public var xRequestId: String?
 
