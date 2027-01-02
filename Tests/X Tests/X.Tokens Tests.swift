@@ -24,7 +24,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: Self.token.utf8.map { Byte($0) })
+                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: [Byte](utf8: Self.token))
             }
             let verifier = try IETF.RFC.`7636`.Code.Verifier("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
 
@@ -36,7 +36,7 @@
             #expect(request.target.reference == "/2/oauth2/token")
             #expect(request.headers[.contentType].first?.text == "application/x-www-form-urlencoded")
             #expect(
-                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                String(decoding: request.content ?? [], as: UTF8.self)
                     == "grant_type=authorization_code&code=code-1&redirect_uri=https%3A%2F%2Fexample.com%2Fback"
                     + "&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
             )

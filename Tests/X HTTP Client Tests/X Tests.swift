@@ -24,7 +24,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: #"{"data":{"id":"7"}}"#.utf8.map { Byte($0) })
+                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: [Byte](utf8: #"{"data":{"id":"7"}}"#))
             }
 
             _ = try await X.API(over: try X.client(access: "access-1", over: network)).users.me.get(.init())
@@ -40,7 +40,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: Self.token.utf8.map { Byte($0) })
+                return IETF.RFC.`9110`.Message.Response(status: .init(200), headers: .init([]), content: [Byte](utf8: Self.token))
             }
             let password = IETF.RFC.`6749`.Client.Password(
                 identifier: try IETF.RFC.`6749`.Client.Identifier("app"),
@@ -51,7 +51,7 @@
 
             let request = try #require(asked.withLock { $0.first })
             #expect(request.target.reference == "https://api.x.com/2/oauth2/token")
-            #expect(String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == "grant_type=refresh_token&refresh_token=refresh-1")
+            #expect(String(decoding: request.content ?? [], as: UTF8.self) == "grant_type=refresh_token&refresh_token=refresh-1")
             #expect(request.headers[.authorization].first?.text == "Basic YXBwOnNlY3JldA==")
         }
     }

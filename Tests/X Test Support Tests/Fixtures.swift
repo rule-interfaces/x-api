@@ -7,7 +7,7 @@
     import Synchronization
 
     func text(_ bytes: [Byte]?) -> String {
-        String(decoding: (bytes ?? []).map(\.bitPattern), as: UTF8.self)
+        String(decoding: bytes ?? [], as: UTF8.self)
     }
 
     final class Wire: Sendable {
@@ -26,7 +26,7 @@
         var client: HTTP.Client {
             HTTP.Client.answered { [self] request in
                 asked.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(status), headers: .init([]), content: body.utf8.map { Byte($0) })
+                return IETF.RFC.`9110`.Message.Response(status: .init(status), headers: .init([]), content: [Byte](utf8: body))
             }
         }
 

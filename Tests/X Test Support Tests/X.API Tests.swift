@@ -49,7 +49,7 @@
         @Test
         func `a part is appended as a file part with its segment index`() async throws {
             let wire = Wire()
-            let media = HTTP.Body.Multipart.File(name: "part.bin", content: "bytes".utf8.map(Byte.init(bitPattern:)))
+            let media = HTTP.Body.Multipart.File(name: "part.bin", content: [Byte](utf8: "bytes"))
             _ = try await X.API(over: wire.client).media.upload.append(id: "77", .init(media: media, segmentIndex: 2))
 
             #expect(wire.request?.target.reference == "/2/media/upload/77/append")
